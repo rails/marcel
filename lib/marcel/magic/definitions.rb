@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
 html_magic = [
-  [0..4096, %r{\A(?:\xEF\xBB\xBF)?[ \t\r\n\f]*(?:<\?xml(?:[ \t\r\n\f]+(?:[^?]|\?(?!>))*)?\?>[ \t\r\n\f]*)?(?:<!--(?:[^-]|-(?!->))*-->[ \t\r\n\f]*)*(?:<!DOCTYPE[ \t\r\n\f]+html(?=[ \t\r\n\f>])|<html(?=[ \t\r\n\f>]))}imn],
+  [0..4096, %r{\A(?:\xEF\xBB\xBF)?[ \t\r\n\f]*(?:<\?xml(?:[ \t\r\n\f](?:[^?]|\?(?!>))*)?\?>[ \t\r\n\f]*)?(?:<!--(?:[^-]|-(?!->))*-->[ \t\r\n\f]*)*(?:<!DOCTYPE[ \t\r\n\f]+html(?=[ \t\r\n\f>])|<html(?=[ \t\r\n\f>]))}imn],
 ]
 
 xhtml_magic = [
   [0..4096, %r{
     \A
     (?:\xEF\xBB\xBF)?[ \t\r\n\f]*
-    (?:<\?xml(?:[ \t\r\n\f]+(?:[^?]|\?(?!>))*)?\?>[ \t\r\n\f]*)?
+    (?:<\?xml(?:[ \t\r\n\f](?:[^?]|\?(?!>))*)?\?>[ \t\r\n\f]*)?
     (?:<!--(?:[^-]|-(?!->))*-->[ \t\r\n\f]*)*
     (?:
-      <!DOCTYPE[ \t\r\n\f]+html(?:[ \t\r\n\f]+[^>]*)?>[ \t\r\n\f]*
+      <!DOCTYPE[ \t\r\n\f]+html(?:[ \t\r\n\f][^>]*)?>[ \t\r\n\f]*
       (?:<!--(?:[^-]|-(?!->))*-->[ \t\r\n\f]*)*
     )?
     <html(?=[ \t\r\n\f>])
