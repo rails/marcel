@@ -192,6 +192,17 @@ class Marcel::MimeType::HtmlMagicTest < Marcel::TestCase
     assert_equal "text/html", content_type
   end
 
+  test "recognizes HTML with long whitespace runs without pathological backtracking" do
+    padding = 1_355
+    html = "<?xml#{" " * padding}?><!DOCTYPE html#{" " * padding}><html #{"a" * padding}>"
+
+    content_type = Timeout.timeout(5) do
+      Marcel::MimeType.for(StringIO.new(html))
+    end
+
+    assert_equal "text/html", content_type
+  end
+
   test "keeps a comment-prefixed SVG as SVG" do
     svg = "<!-- leading comment -->\n<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"
 
